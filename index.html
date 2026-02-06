@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #020617, #0f172a);
+      font-family: Arial;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      width: 320px;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 18px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .yes {
+      background: #22c55e;
+      color: white;
+    }
+
+    .no {
+      background: #ef4444;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🔊 Hidden Background Song -->
+  <audio id="bgSong" loop>
+    <source src="love.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h2>Kishori Ji 💖<br>Will you be my Valentine?</h2>
+
+    <button class="yes" onclick="yesClick()">Yes</button>
+    <button class="no" onclick="noClick()">No</button>
+  </div>
+
+  <script>
+    let messages = [
+      "Are you sure? 😢",
+      "Please soch lo 💔",
+      "Main bohot sad ho jaunga 😭",
+      "Don't break my heart 🥺",
+      "Last chance Kishori Ji 😭"
+    ];
+
+    let i = 0;
+
+    function noClick() {
+      const noBtn = document.querySelector('.no');
+      const yesBtn = document.querySelector('.yes');
+
+      noBtn.innerText = messages[i];
+      i = (i + 1) % messages.length;
+
+      let size = parseFloat(
+        window.getComputedStyle(yesBtn).fontSize
+      );
+      yesBtn.style.fontSize = (size + 5) + "px";
+    }
+
+    function yesClick() {
+      const song = document.getElementById("bgSong");
+      song.volume = 1;
+      song.play();
+
+      setTimeout(() => {
+        window.location.href = "yes.html";
+      }, 800);
+    }
+  </script>
+
+</body>
+
+</html>
